@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author's Corner | Void_Pearl</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f6ee;
+            color: #77776d;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            padding: 22px 6%;
+            border-bottom: 1px solid #dedfd3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #52654b;
+            font-style: italic;
+            text-decoration: none;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #52654b;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        .flowers {
+            color: #b78e98;
+            letter-spacing: 5px;
+        }
+
+        .login-card {
+            max-width: 430px;
+            margin: 70px auto;
+            padding: 40px;
+            background: #fffdf7;
+            border: 1px solid #dedfd3;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #d9ddd2;
+            border-radius: 8px;
+            background: #fcfaf5;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        button {
+            background: #687b60;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #52654b;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #login-status {
+            font-size: 13px;
+            color: #a66b75;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #899581;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        .dashboard {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #fffdf7;
+            border: 1px solid #dedfd3;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            color: #b78e98;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            color: #52654b;
+            margin: 10px 0;
+        }
+
+        .article-card {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #fffdf7;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #dedfd3;
+        }
+
+        .article-card img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .article-card h3 {
+            font-size: 25px;
+            margin: 0 0 10px;
+        }
+
+        a {
+            color: #687b60;
+        }
+
+        .comment-card {
+            background: #fffdf7;
+            border-left: 3px solid #b78e98;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .comment-card p {
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-button {
+            background: transparent;
+            border: 1px solid #b78e98;
+            color: #a66b75;
+            font-size: 12px;
+        }
+
+        .delete-button:hover {
+            background: #f5e5e8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #899581;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 15px 5px;
+                font-size: 12px;
+            }
+
+            .stat-number {
+                font-size: 34px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .article-card img {
+                width: 75px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand">Void_Pearl.</a>
+        <button id="logout-button" hidden>Sign out</button>
+    </header>
+
+    <!-- Author login -->
+
+    <section id="login-section" class="login-card">
+
+        <div class="flowers">❀ ── ♡ ── ❀</div>
+
+        <h1>Welcome home.</h1>
+
+        <p>A little corner reserved for the author.</p>
+
+        <form id="login-form">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your email address"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Enter my little corner ♡</button>
+
+        </form>
+
+        <p id="login-status" aria-live="polite"></p>
+
+        <p class="signature">The Void_Pearl Editions</p>
+
+    </section>
+
+    <!-- Author dashboard -->
+
+    <main id="dashboard-section" class="dashboard" hidden>
+
+        <div class="intro">
+
+            <div class="flowers">❀ ── ♡ ── ❀</div>
+
+            <h1>The author's little corner.</h1>
+
+            <p>A quiet space to see how your words are reaching the world.</p>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">♡</div>
+                <div class="stat-number" id="total-likes">—</div>
+                Total loves
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✎</div>
+                <div class="stat-number" id="total-comments">—</div>
+                Comments
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❀</div>
+                <div class="stat-number">1</div>
+                Published article
+            </div>
+
+        </div>
+
+        <h2>Your writings.</h2>
+
+        <div class="article-card">
+
+            <img src="twenties-cover.png" alt="Article cover">
+
+            <div>
+                <h3>Nobody Prepares You for the Uncertainty of Your Twenties</h3>
+
+                <a href="twenties.html">Read article →</a>
+            </div>
+
+        </div>
+
+        <h2>Little conversations.</h2>
+
+        <p>Every thought left behind is a little connection.</p>
+
+        <button id="refresh-button">Refresh comments</button>
+
+        <p id="dashboard-status" aria-live="polite"></p>
+
+        <div id="admin-comments"></div>
+
+    </main>
+
+    <footer>
+        Every little connection matters. ♡
+        <p>Made with warmth, Void_Pearl.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>
