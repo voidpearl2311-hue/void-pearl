@@ -127,7 +127,7 @@ commentForm.addEventListener("submit", async (event) => {
     try {
 
         const { data, error } = await db.functions.invoke(
-            "submit-comment",
+            "Submit-comment",
             {
                 body: {
                     article_id: ARTICLE_ID,
