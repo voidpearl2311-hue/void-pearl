@@ -11,7 +11,7 @@ const db = window.supabase.createClient(
     SUPABASE_KEY
 );
 
-const ARTICLE_ID = "twenties";
+const ARTICLE_ID = document.body.dataset.articleId || "twenties";
 
 // Create a unique visitor ID
 
